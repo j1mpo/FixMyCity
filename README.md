@@ -61,7 +61,7 @@ mvnw umlet:convert
 
 ## Δομή Συστήματος (UML)
 
-![uml diagram](r1_casediagram.png "case diagram")
+![uml diagram](images/r1_casediagram.png "case diagram")
 
 ## Τεκμηρίωση διαγράμματος περιπτώσεων χρήσης
 
