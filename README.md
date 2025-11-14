@@ -23,7 +23,7 @@
 
 ## Δομή Συστήματος (UML)
 
-![uml diagram](casediagram.png "case diagram")
+![uml diagram](images/casediagram.png "case diagram")
 
 ## Τεκμηρίωση διαγράμματος περιπτώσεων χρήσης
 
