@@ -72,4 +72,9 @@
 
 
 
+## **Activity Diagram**
 ![Activity Diagram](images/activity_parakolouthisi.png "Activity diagram of Use Case 4")
+
+
+## **Sequence Diagram**
+![Sequence Diagram](images/sequence_parakolouthisi.png "Sequence diagram of Use Case 4")
