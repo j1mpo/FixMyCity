@@ -72,4 +72,4 @@
 
 
 
-![Activity Diagram](images/activity_managment.png "Activity diagram of Use Case 4")
+![Activity Diagram](images/activity_parakolouthisi.png "Activity diagram of Use Case 4")
