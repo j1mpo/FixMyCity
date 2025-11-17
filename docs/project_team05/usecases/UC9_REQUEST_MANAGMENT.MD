@@ -62,4 +62,4 @@
 2. Το σύστημα απορρίπτει τις αλλαγές.
 3. Το σύστημα επιστρέφει στη λίστα αιτημάτων.
 
-![uml-activity diagram](images\activity_managment.png.png "activity diagram")
+![uml-activity diagram](images/activity_managment.png "activity diagram")
