@@ -1,0 +1,51 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>Relation</id><coordinates><x>336</x><y>128</y><w>24</w><h>760</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;930</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>848</x><y>120</y><w>96</w><h>24</h></coordinates><panel_attributes>_:Request_</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>512</x><y>120</y><w>80</w><h>24</h></coordinates><panel_attributes>_:CitizenUI_</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>536</x><y>136</y><w>24</w><h>480</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;580</additional_attributes></element><element><id>UMLActor</id><coordinates><x>312</x><y>56</y><w>64</w><h>88</h></coordinates><panel_attributes>:Δημότης</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>536</x><y>176</y><w>16</w><h>40</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>160</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+Επιλογή "Προβολή Αιτημάτων"</panel_attributes><additional_attributes>250;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>536</x><y>256</y><w>16</w><h>80</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>240</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+Επιλογή Κατηγορίας Χ</panel_attributes><additional_attributes>250;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>704</x><y>136</y><w>24</w><h>480</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;580</additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>256</y><w>176</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+requestCategorySelected(Χ)</panel_attributes><additional_attributes>200;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>704</x><y>272</y><w>16</w><h>56</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>888</x><y>136</y><w>24</w><h>480</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;580</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>664</x><y>120</y><w>104</w><h>24</h></coordinates><panel_attributes>_:RequestController_</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>712</x><y>272</y><w>192</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+ListRequestByCategory(x)</panel_attributes><additional_attributes>220;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>888</x><y>288</y><w>16</w><h>24</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>712</x><y>296</y><w>192</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+RequestList</panel_attributes><additional_attributes>10;20;220;20</additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>312</y><w>176</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+RequestList</panel_attributes><additional_attributes>10;20;200;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>320</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+Εμφάνιση Λίστας Κατηγορίας Χ</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>536</x><y>376</y><w>16</w><h>80</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>200</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+Εμφάνιση Κατηγοριών Αιτημάτων</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>360</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+Επιλογή Αιτήματος με βάση το id</panel_attributes><additional_attributes>250;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>376</y><w>176</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+requestSeleceted(id)</panel_attributes><additional_attributes>200;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>888</x><y>408</y><w>16</w><h>32</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>432</y><w>176</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+RequestDetails</panel_attributes><additional_attributes>10;20;200;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>440</y><w>208</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+Εμφάνιση Πληροφοριών Αιτήματος</panel_attributes><additional_attributes>10;20;240;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>704</x><y>392</y><w>16</w><h>56</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>712</x><y>392</y><w>192</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+getDetails(id)</panel_attributes><additional_attributes>220;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>712</x><y>424</y><w>192</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+RequestDetails</panel_attributes><additional_attributes>10;20;220;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>496</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+Επιλογή "Περεταίρω Λειτουργιών"</panel_attributes><additional_attributes>250;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>528</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+Ερώτηση για ποια από τις 3</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>560</y><w>216</w><h>32</h></coordinates><panel_attributes>lt=&lt;-
+Επιλογή Λειτουργίας </panel_attributes><additional_attributes>250;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>536</x><y>512</y><w>16</w><h>64</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLFrame</id><coordinates><x>512</x><y>600</y><w>400</w><h>272</h></coordinates><panel_attributes>alt  
+--
+[if choice = "Yperpsifisi"]
+
+
+
+
+
+-.
+
+[elif choice = "Sxoliasmos"]
+
+
+
+
+
+-.
+
+[elif choice = "Kataggelia"]
+
+
+
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLFrame</id><coordinates><x>640</x><y>640</y><w>144</w><h>48</h></coordinates><panel_attributes>ref
+--
+doYperpsifisiAitimatos
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLFrame</id><coordinates><x>640</x><y>728</y><w>144</w><h>48</h></coordinates><panel_attributes>ref
+--
+doSxoliasmosAitimatos
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLFrame</id><coordinates><x>640</x><y>816</y><w>144</w><h>48</h></coordinates><panel_attributes>ref
+--
+doKataggeliaAitimatos
+</panel_attributes><additional_attributes></additional_attributes></element></diagram>

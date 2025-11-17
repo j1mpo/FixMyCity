@@ -70,3 +70,6 @@
 1. Ο Δημότης δεν επιλέγει κάποια από τις 3 επιλογές (πατάει ακύρωση).
 2. Το σύστημα επιστρέφει στο βήμα 7.
 
+
+
+![Activity Diagram](images/activity_managment.png "Activity diagram of Use Case 4")
