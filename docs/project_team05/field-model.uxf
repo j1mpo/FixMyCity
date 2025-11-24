@@ -1,22 +1,22 @@
-<diagram program="umletino" version="15.1"><zoom_level>6</zoom_level><element><id>UMLClass</id><coordinates><x>558</x><y>66</y><w>66</w><h>84</h></coordinates><panel_attributes>Χρήστης
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>760</x><y>0</y><w>88</w><h>112</h></coordinates><panel_attributes>Χρήστης
 --
 userId : int
 όνομα : string
 email : string
 κωδικός : string
-ρόλος : Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>288</x><y>246</y><w>90</w><h>78</h></coordinates><panel_attributes>Δημότης
+ρόλος : Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>400</x><y>224</y><w>120</w><h>104</h></coordinates><panel_attributes>Δημότης
 --
 citizenId : int
 διεύθυνση : string
 τηλέφωνο : string
 δήμος : string
-ενεργός : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>762</x><y>216</y><w>108</w><h>72</h></coordinates><panel_attributes>Υπάλληλος
+ενεργός : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1080</x><y>208</y><w>144</w><h>96</h></coordinates><panel_attributes>Υπάλληλος
 --
 employeeId : int
 τμήμα : string
 αρμοδιότητα : string
 επικοινωνία : string
-σε_βάρδια : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>576</x><y>378</y><w>108</w><h>114</h></coordinates><panel_attributes>Αίτημα
+σε_βάρδια : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>824</x><y>440</y><w>144</w><h>152</h></coordinates><panel_attributes>Αίτημα
 --
 requestId : int
 τίτλος : string
@@ -26,54 +26,49 @@ requestId : int
 ημερΥποβολής : Date
 ημερΟλοκλήρωσης : Date
 σύνολοΨήφων : int
-σύνολοΚαταγγελιών : int</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>396</x><y>378</y><w>78</w><h>72</h></coordinates><panel_attributes>Κατηγορία
+σύνολοΚαταγγελιών : int</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1072</x><y>520</y><w>104</w><h>80</h></coordinates><panel_attributes>Κατηγορία
 --
 categoryId : int
 όνομα : string
 περιγραφή : string
-ενεργή : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>396</x><y>510</y><w>102</w><h>60</h></coordinates><panel_attributes>Ψήφος
+ενεργή : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>584</x><y>584</y><w>136</w><h>72</h></coordinates><panel_attributes>Ψήφος
 --
 voteId : int
 τιμή : VoteType
-ημερομηνία : DateTime</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>582</x><y>264</y><w>126</w><h>60</h></coordinates><panel_attributes>Καταγγελία
+ημερομηνία : DateTime</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>832</x><y>248</y><w>168</w><h>80</h></coordinates><panel_attributes>Καταγγελία
 --
 complaintId : int
 λόγος : string
 ημερομηνία : DateTime
-κατάσταση : ComplaintStatus</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>288</x><y>606</y><w>102</w><h>72</h></coordinates><panel_attributes>Σχόλιo
+κατάσταση : ComplaintStatus</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>352</x><y>696</y><w>136</w><h>88</h></coordinates><panel_attributes>Σχόλιo
 --
 commentId : int
 κείμενο : string
 ημερομηνία : DateTime
-εσωτερικό : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>678</x><y>450</y><w>126</w><h>24</h></coordinates><panel_attributes>lt=&lt;.
-</panel_attributes><additional_attributes>10;20;190;20</additional_attributes></element><element><id>Relation</id><coordinates><x>372</x><y>144</y><w>210</w><h>114</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>330;10;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>492</x><y>486</y><w>114</w><h>72</h></coordinates><panel_attributes>lt=-
+εσωτερικό : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>512</x><y>104</y><w>280</w><h>136</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>330;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>960</x><y>536</y><w>128</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>140;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>400</x><y>320</y><w>40</w><h>392</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;470</additional_attributes></element><element><id>Relation</id><coordinates><x>496</x><y>320</y><w>344</w><h>160</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;170;410;170</additional_attributes></element><element><id>Relation</id><coordinates><x>480</x><y>584</y><w>440</w><h>152</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>520;10;520;160;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>904</x><y>320</y><w>40</w><h>136</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>512</x><y>240</y><w>336</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;20;400;20</additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>104</y><w>264</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;310;130</additional_attributes></element><element><id>Relation</id><coordinates><x>960</x><y>296</y><w>224</w><h>200</h></coordinates><panel_attributes>lt=-
 m1=0..*
 m2=1
-</panel_attributes><additional_attributes>10;90;160;90;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>408</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;220;250;220;250;10</additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>320</y><w>392</w><h>208</h></coordinates><panel_attributes>lt=-
 m1=1
-m2=0..*
-</panel_attributes><additional_attributes>10;20;180;20</additional_attributes></element><element><id>Relation</id><coordinates><x>306</x><y>318</y><w>30</w><h>300</h></coordinates><panel_attributes>lt=-
-m1=1
-m2=0..*
-</panel_attributes><additional_attributes>10;10;10;480</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>318</y><w>72</w><h>234</h></coordinates><panel_attributes>lt=-
-m1=1
-m2=0..*
-</panel_attributes><additional_attributes>10;10;10;360;100;360</additional_attributes></element><element><id>Relation</id><coordinates><x>384</x><y>486</y><w>264</w><h>150</h></coordinates><panel_attributes>lt=-
-m1=1
-m2=0..*
-</panel_attributes><additional_attributes>410;10;410;220;10;220</additional_attributes></element><element><id>Relation</id><coordinates><x>636</x><y>318</y><w>30</w><h>72</h></coordinates><panel_attributes>lt=-
-m1=1
-m2=0..*
-</panel_attributes><additional_attributes>10;10;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>372</x><y>288</y><w>222</w><h>30</h></coordinates><panel_attributes>lt=-
-m1=1
-m2=0..*
-</panel_attributes><additional_attributes>10;20;350;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>792</x><y>426</y><w>108</w><h>72</h></coordinates><panel_attributes>Στατιστικo Στοιχείo
---
-statId : int
-τύπος : StatisticType
-τιμή : decimal
-περίοδος : TimeRange
-δημόσια : boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>612</x><y>144</y><w>162</w><h>84</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;250;120</additional_attributes></element><element><id>Relation</id><coordinates><x>678</x><y>282</y><w>162</w><h>138</h></coordinates><panel_attributes>lt=-
-m1=0..*
 m2=1
-</panel_attributes><additional_attributes>10;200;240;200;240;10</additional_attributes></element></diagram>
+</panel_attributes><additional_attributes>10;10;10;230;470;230</additional_attributes></element><element><id>Relation</id><coordinates><x>648</x><y>496</y><w>40</w><h>104</h></coordinates><panel_attributes>lt=.
+m1=0..*
+m2=1</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element></diagram>
