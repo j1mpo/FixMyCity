@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>424</x><y>0</y><w>96</w><h>120</h></coordinates><panel_attributes>User
 --
 + userId : int
@@ -19,16 +20,52 @@
 + commentOnRequest(r: Request, c: Comment): void
 + reportRequest(r: Request): void              
 + viewPublicRequests(): List&lt;Request&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>720</x><y>216</y><w>232</w><h>128</h></coordinates><panel_attributes>emplyee
+=======
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>448</x><y>0</y><w>112</w><h>152</h></coordinates><panel_attributes>User
+--
++ userId : int
++ firstName : string
++ lastName : string
+# email : string
+- password : string
++ userRole : Role
+- counter: int 
+--
+# selectRole()
+- failedLogin(counter)
+/+ login()/
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>72</x><y>232</y><w>256</w><h>144</h></coordinates><panel_attributes>Citizen
+--
++ citizenId : int
+- address : string
+- AFM: int
+- phoneNum : string
++ status : boolean
+--
+# submitRequest(r: Request): void
+# voteRequest(r: Request, vote: int): void     
+# commentOnRequest(r: Request, c: Comment): void
+# reportRequest(r: Request): void              
+# viewPublicRequests(): List&lt;Request&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>744</x><y>216</y><w>296</w><h>136</h></coordinates><panel_attributes>emplyee
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 --
 + employeeId : int
 + department: string
 - contact: string
 + on_shift: boolean
 --
+<<<<<<< HEAD
 + updateRequestStatus(r: Request, s: Status): void
 + addComment(r: Request, c: Comment): void
 + viewPendingRequests(): List&lt;Request&gt;
 + changePriority(r: Request)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>480</x><y>448</y><w>168</w><h>216</h></coordinates><panel_attributes>Request
+=======
+# updateRequestStatus(r: Request, s: Status): void
+# addComment(r: Request, c: Comment, c: Commnet_Type): void
+# viewPendingRequests(): List&lt;Request&gt;
+# changePriority(r: Request): List&lt;Request&gt;
+# changeComment(c: Comment): Comment</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>504</x><y>448</y><w>168</w><h>224</h></coordinates><panel_attributes>Request
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 --
 - requestId : int
 + title: string
@@ -46,7 +83,12 @@
 + addVote(value: int): void
 + addReport(): void
 + checkReopenCondition(): boolean
+<<<<<<< HEAD
 </panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>792</x><y>512</y><w>88</w><h>104</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+=======
++ viewHistory(): List&lt;commets&gt;
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>816</x><y>512</y><w>88</w><h>104</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 Category
 --
 Cleaning
@@ -56,11 +98,16 @@ Roads-Pavements
 StrayAnimals
 Other
 
+<<<<<<< HEAD
 </panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>248</x><y>576</y><w>128</w><h>72</h></coordinates><panel_attributes>Vote
+=======
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>272</x><y>576</y><w>144</w><h>88</h></coordinates><panel_attributes>Vote
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 --
 + voteId : int
 - votedAt: Date
 --
+<<<<<<< HEAD
 +increaseVote(): void
 -ReSumbit()
 
@@ -73,11 +120,26 @@ Other
 - relatedRequest : Request
 --
 + submitReport(text)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>72</x><y>648</y><w>136</w><h>88</h></coordinates><panel_attributes>Comment
+=======
++ increaseVote(): void
+- ReSumbit(): boolean
+- has_Voted(citizenId): boolean
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>488</x><y>264</y><w>168</w><h>104</h></coordinates><panel_attributes>Report
+--
+- complaintId : int
++ reportDate: Date
++ text : String
+- reporter : Citizen
++ relatedRequest : Request
+--
++ submitReport(text) : string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>96</x><y>648</y><w>136</w><h>104</h></coordinates><panel_attributes>Comment
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 --
 - commentId : int
 + author: User
 + message: String 
 + createdAt: date
+<<<<<<< HEAD
 --</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>160</x><y>112</y><w>280</w><h>136</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>330;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>528</y><w>168</w><h>40</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=0..*
@@ -102,14 +164,49 @@ m2=1
 </panel_attributes><additional_attributes>10;10;10;180;390;180</additional_attributes></element><element><id>Relation</id><coordinates><x>296</x><y>504</y><w>40</w><h>88</h></coordinates><panel_attributes>lt=.
 m1=0..*
 m2=1</panel_attributes><additional_attributes>10;90;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>784</x><y>632</y><w>104</w><h>80</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+=======
+- comment_type: string
+--
+- isEmpty(message): Boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>184</x><y>144</y><w>280</w><h>104</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>330;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>664</x><y>528</y><w>168</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>190;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>120</x><y>368</y><w>40</w><h>296</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;350</additional_attributes></element><element><id>Relation</id><coordinates><x>264</x><y>368</y><w>256</w><h>120</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;120;300;120</additional_attributes></element><element><id>Relation</id><coordinates><x>224</x><y>664</y><w>384</w><h>48</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>450;10;450;30;10;30</additional_attributes></element><element><id>Relation</id><coordinates><x>592</x><y>360</y><w>40</w><h>104</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>552</x><y>112</y><w>208</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;240;130</additional_attributes></element><element><id>Relation</id><coordinates><x>664</x><y>344</y><w>208</w><h>160</h></coordinates><panel_attributes>lt=-
+m1=0..*
+m2=1
+</panel_attributes><additional_attributes>10;170;230;170;230;10</additional_attributes></element><element><id>Relation</id><coordinates><x>200</x><y>368</y><w>320</w><h>168</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=1
+</panel_attributes><additional_attributes>10;10;10;180;380;180</additional_attributes></element><element><id>Relation</id><coordinates><x>320</x><y>504</y><w>40</w><h>88</h></coordinates><panel_attributes>lt=.
+m1=0..*
+m2=1</panel_attributes><additional_attributes>10;90;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>808</x><y>632</y><w>104</w><h>80</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 Status
 --
 In progress
 Completed
+<<<<<<< HEAD
 Rejected</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>632</y><w>160</w><h>40</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=0..*
 </panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>296</x><y>280</y><w>184</w><h>40</h></coordinates><panel_attributes>lt=-
+=======
+Rejected</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>664</x><y>632</y><w>160</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>320</x><y>280</y><w>184</w><h>40</h></coordinates><panel_attributes>lt=-
+>>>>>>> e1f68c6314a9f441116fed0e5a40c7d91f70480a
 m1=1
 m2=0..*
 </panel_attributes><additional_attributes>10;20;210;20</additional_attributes></element></diagram>
