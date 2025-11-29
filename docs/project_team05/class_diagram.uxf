@@ -1,0 +1,115 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>424</x><y>0</y><w>96</w><h>120</h></coordinates><panel_attributes>User
+--
++ userId : int
++ name : string
+# email : string
+- password : string
++ userRole : Role 
+--
+# selectRole()
+/+ login()/</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>48</x><y>232</y><w>256</w><h>144</h></coordinates><panel_attributes>Citizen
+--
++ citizenId : int
+- address : string
+- phoneNum : string
++ status : boolean
+--
++ submitRequest(r: Request): void
++ voteRequest(r: Request, vote: int): void     
++ commentOnRequest(r: Request, c: Comment): void
++ reportRequest(r: Request): void              
++ viewPublicRequests(): List&lt;Request&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>720</x><y>216</y><w>232</w><h>128</h></coordinates><panel_attributes>emplyee
+--
++ employeeId : int
++ department: string
+- contact: string
++ on_shift: boolean
+--
++ updateRequestStatus(r: Request, s: Status): void
++ addComment(r: Request, c: Comment): void
++ viewPendingRequests(): List&lt;Request&gt;
++ changePriority(r: Request)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>480</x><y>448</y><w>168</w><h>216</h></coordinates><panel_attributes>Request
+--
+- requestId : int
++ title: string
++ description: string
++ category: Category
++ status : RequestStatus
++ createdAt: Date
++ completedAt:Date
+- reporter: Citizen
++ votes: int
+- reportsCount : int
++ comments: List&lt;Comment&gt;
+--
++ addComment(c: Comment): void
++ addVote(value: int): void
++ addReport(): void
++ checkReopenCondition(): boolean
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>792</x><y>512</y><w>88</w><h>104</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Category
+--
+Cleaning
+Electrical
+WaterSupply
+Roads-Pavements
+StrayAnimals
+Other
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>248</x><y>576</y><w>128</w><h>72</h></coordinates><panel_attributes>Vote
+--
++ voteId : int
+- votedAt: Date
+--
++increaseVote(): void
+-ReSumbit()
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>464</x><y>264</y><w>168</w><h>104</h></coordinates><panel_attributes>Report
+--
+- complaintId : int
+- reportDate: Date
+- text : String
+- reporter : Citizen
+- relatedRequest : Request
+--
++ submitReport(text)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>72</x><y>648</y><w>136</w><h>88</h></coordinates><panel_attributes>Comment
+--
+- commentId : int
++ author: User
++ message: String 
++ createdAt: date
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>160</x><y>112</y><w>280</w><h>136</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>330;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>528</y><w>168</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>190;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>96</x><y>368</y><w>40</w><h>296</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;350</additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>368</y><w>256</w><h>120</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;120;300;120</additional_attributes></element><element><id>Relation</id><coordinates><x>200</x><y>656</y><w>384</w><h>56</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>450;10;450;40;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>568</x><y>360</y><w>40</w><h>104</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>512</x><y>112</y><w>224</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;260;130</additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>336</y><w>208</w><h>168</h></coordinates><panel_attributes>lt=-
+m1=0..*
+m2=1
+</panel_attributes><additional_attributes>10;180;230;180;230;10</additional_attributes></element><element><id>Relation</id><coordinates><x>168</x><y>368</y><w>328</w><h>168</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=1
+</panel_attributes><additional_attributes>10;10;10;180;390;180</additional_attributes></element><element><id>Relation</id><coordinates><x>296</x><y>504</y><w>40</w><h>88</h></coordinates><panel_attributes>lt=.
+m1=0..*
+m2=1</panel_attributes><additional_attributes>10;90;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>784</x><y>632</y><w>104</w><h>80</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Status
+--
+In progress
+Completed
+Rejected</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>632</y><w>160</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>296</x><y>280</y><w>184</w><h>40</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+</panel_attributes><additional_attributes>10;20;210;20</additional_attributes></element></diagram>
