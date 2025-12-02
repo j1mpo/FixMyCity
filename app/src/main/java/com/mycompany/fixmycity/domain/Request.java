@@ -13,8 +13,8 @@ public class Request {
     private RequestStatus status;
     private final LocalDate createdAt;
     private LocalDate completedAt;
-    private Citizen reporter;
-    private int votes;
+    private final Citizen reporter;
+    private int upvotes;
     private int reportsCounter;
     private List<Comment> comments;
 
@@ -22,71 +22,42 @@ public class Request {
     public int getRequestId() {
         return requestId;
     }
-
     public String getTitle() {
         return title;
     }
-
     public String getDescription() {
         return description;
     }
-
     public Category getCategory() {
         return category;
     }
-
     public RequestStatus getStatus() {
         return status;
     }
-
     public LocalDate getCreatedAt() {
         return createdAt;
     }
-
     public LocalDate getCompletedAt() {
         return completedAt;
     }
-
     public Citizen getReporter() {
         return reporter;
     }
-
     public int getVotes() {
-        return votes;
+        return upvotes;
     }
-
     public int getReportsCounter() {
         return reportsCounter;
     }
-
-    public List<Comment> getComments() {
-        return comments;
-    }
-
-
+    public List<Comment> getComments() { return comments; }
 
     //setters
-    public void setStatus(RequestStatus status) {
-        this.status = status;
-    }
-
-    public void setCompletedAt(LocalDate completedAt) {
-        this.completedAt = completedAt;
-    }
-
-    public void addVote(){
-        votes += 1 ;
-    }
-
-    public void setReportsCounter(int reportsCounter) {
-        this.reportsCounter = reportsCounter;
-    }
-
-    public void addComment(Comment c) {
-        comments.add(c);
-    }
-
-    public boolean checkReopenCondition() { return votes>=10;}
+    public void setStatus(RequestStatus status) { this.status = status; }
+    public void setCompletedAt(LocalDate completedAt) { this.completedAt = completedAt; }
+    public void addUpvote(){ upvotes += 1 ; }
+    public void setReportsCounter(int reportsCounter) { this.reportsCounter = reportsCounter; }
+    public void addComment(Comment c) { comments.add(c); }
+    public boolean checkReopenCondition() { return upvotes>=10; }
 
     //constructor
     public Request(int requestId, String title, String description,
@@ -98,7 +69,7 @@ public class Request {
         this.reporter = reporter;
         this.createdAt = LocalDate.now();
         //this.status = RequestStatus.SubmittedAndPending;
-        this.votes = 0;
+        this.upvotes = 0;
         this.reportsCounter = 0;
         this.comments = new ArrayList<>();
     }

@@ -1,27 +1,27 @@
 package com.mycompany.fixmycity.domain;
 
+import java.util.List;
+
 public class Citizen extends User{
 
-    private int citizenId;
     private String address;
-    private int afm;
     private int phoneNum;
-
-    public int getCitizenId() {
-        return citizenId;
-    }
+    private String role = "Δημότης";
+    private List<Integer> upVotedRequestIds ;
 
     public String getAddress() {
         return address;
     }
-
-    public int getAfm() {
-        return afm;
-    }
-
     public int getPhoneNum() {
         return phoneNum;
     }
 
+    public Citizen(int userId, String username, String firstName, String lastName, String email, String password) {
+        super(userId, username, firstName, lastName, email, password);
 
+    }
+
+
+
+    public List<Integer> getUpvotedRequestIds() { return upVotedRequestIds; }
 }

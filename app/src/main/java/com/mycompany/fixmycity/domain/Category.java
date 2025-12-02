@@ -6,5 +6,5 @@ public enum Category {
     WATER_SUPPLY,
     ROADS_PAVEMENTS,
     STRAY_ANIMALS,
-    OTHER
+    OTHER_GENERAL
 }
