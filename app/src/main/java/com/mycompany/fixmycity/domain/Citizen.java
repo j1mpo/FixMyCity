@@ -21,7 +21,5 @@ public class Citizen extends User{
 
     }
 
-
-
     public List<Integer> getUpvotedRequestIds() { return upVotedRequestIds; }
 }

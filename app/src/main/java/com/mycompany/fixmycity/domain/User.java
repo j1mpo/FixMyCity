@@ -25,7 +25,7 @@ abstract class User {
     public String getPassword() {
         return password;
     }
-    public String getFullname() { return getFirstName() + " " + getLastName() ;}
+    public String getFullName() { return getFirstName() + " " + getLastName() ;}
 
     public User(int userId, String username, String firstName, String lastName, String email,
                 String password) {

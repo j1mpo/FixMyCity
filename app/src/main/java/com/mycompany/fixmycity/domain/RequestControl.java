@@ -2,13 +2,12 @@ package com.mycompany.fixmycity.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Comparator;
 
 public class RequestControl {
 
     private List<Request> requestDatabase = new ArrayList<>();
     private int nextRequestId = 500000;
-    
+
     //boithikes methdoi
     public Request getRequestById(int id){
         return requestDatabase.stream()
