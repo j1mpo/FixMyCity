@@ -25,8 +25,8 @@ public class UserControl {
 
 
     public Citizen registerCitizen(String username, String firstName, String lastName,
-                                   String email, String afm, String address, int phoneNum, String password) {
-        if (userDatabase.containsKey(username) || userDatabase.containsKey(afm)) {
+                                   String email, String address, int phoneNum, String password) {
+        if (userDatabase.containsKey(username)) {
             return null;
         }
 

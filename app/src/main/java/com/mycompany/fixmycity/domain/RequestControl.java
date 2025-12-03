@@ -21,10 +21,7 @@ public class RequestControl {
             }
         }
         return null;
-        /*return requestDatabase.stream()
-                .filter(r -> r.getRequestId() == id)
-                .findFirst()
-                .orElse(null);*/
+
     }
 
     //parakolouthisi aitimatwn apo dimoti

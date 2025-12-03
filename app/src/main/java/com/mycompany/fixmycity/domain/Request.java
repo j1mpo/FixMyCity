@@ -55,6 +55,7 @@ public class Request {
     public void setStatus(RequestStatus status) { this.status = status; }
     public void setCompletedAt(LocalDate completedAt) { this.completedAt = completedAt; }
     public void addUpvote(){ upvotes += 1 ; }
+    public void setUpvotes(int upvotes) { this.upvotes = upvotes; }
     public void setReportsCounter(int reportsCounter) { this.reportsCounter = reportsCounter; }
     public void addComment(Comment c) { comments.add(c); }
     public boolean checkReopenCondition() { return upvotes>=10; }

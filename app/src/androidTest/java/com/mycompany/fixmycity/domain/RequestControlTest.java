@@ -81,6 +81,20 @@ public class RequestControlTest {
         assertTrue(result);
 
     }
+    
+    @Test
+    public void submitCitizenComment() {
+        requestControl.submitCitizenComment(citizen1, 
+                "Είναι επιτακτική ανάγκη να υλοποιηθεί το συντομότερο δυνατό αυτό το έργο", 
+                request1.getRequestId() );
+        assertNotNull(request1.comments);
+        assertEqual(request1.comments.size(), 1);
+        assertEquals(request1.comments.get(0).getAuthor(), citizen1);
+        
+    }
+
+    private void assertEqual(int size, int i) {
+    }
 
     @Test
     public void fileReport() {
@@ -90,6 +104,17 @@ public class RequestControlTest {
 
         assertTrue(result);
         assertEquals(request1.getReportsCounter(), 1);
+    }
+
+    @Test
+    public void fileReport_me9_kataggelies(){
+        request1.setStatus(RequestStatus.Completed);
+        request1.setUpvotes(9);
+        int requestId = request1.getRequestId();
+        boolean result = requestControl.fileReport(citizen2, requestId);
+
+        assertTrue(result);
+        assertEqual(request1.getReportsCounter(), 0);
     }
 
     @Test

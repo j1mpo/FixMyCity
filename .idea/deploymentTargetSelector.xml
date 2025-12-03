@@ -5,19 +5,19 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="getRequestById()">
+      <SelectionState runConfigName="registerCitizen()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="upvoteForRequest()">
+      <SelectionState runConfigName="registerCitizen_usernameAlreadyExists()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="fileReport()">
+      <SelectionState runConfigName="login_success()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="updateRequestStatus()">
+      <SelectionState runConfigName="login_falsepassword()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="viewPendingRequests()">
+      <SelectionState runConfigName="getUserByUsername()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>
