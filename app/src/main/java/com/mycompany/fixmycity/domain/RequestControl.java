@@ -8,7 +8,6 @@ import java.util.List;
 public class RequestControl {
 
 
-
     private List<Request> requestDatabase = new ArrayList<>();
     private int nextRequestId = 500000;
 
@@ -90,13 +89,15 @@ public class RequestControl {
     }
 
     //provoli ekkremw apo ypallilo
+    private List<Request> pendingRequests;
     public List<Request> viewPendingRequests(){
+
         for (Request r: requestDatabase){
             if (r.getCategory().equals(SubmittedAndPending) ) {
-                viewPendingRequests().add(r);
+                pendingRequests.add(r);
             }
         }
-        return viewPendingRequests();
+        return pendingRequests;
     }
 
     //constructor
