@@ -16,7 +16,7 @@ public class Request {
     private final Citizen reporter;
     private int upvotes;
     private int reportsCounter;
-    private List<Comment> comments;
+    List<Comment> comments = new ArrayList<>();
 
     //getters
     public int getRequestId() {
@@ -68,9 +68,10 @@ public class Request {
         this.category = category;
         this.reporter = reporter;
         this.createdAt = LocalDate.now();
-        //this.status = RequestStatus.SubmittedAndPending;
+        this.status = RequestStatus.SubmittedAndPending;
         this.upvotes = 0;
         this.reportsCounter = 0;
-        this.comments = new ArrayList<>();
+        this.comments = getComments();
     }
+
 }

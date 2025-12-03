@@ -16,11 +16,9 @@ public class Comment {
     public int getCommentId() {
         return commentId;
     }
-
     public User getAuthor() {
         return author;
     }
-
     public String getText() {
         return text;
     }
@@ -37,7 +35,7 @@ public class Comment {
 
     //constructor gia tin dimiourgia sxoliwn apo to idio to systima, px stin kataggelia
 
-    public Comment(String mame, String text ) {
+    public Comment(String systemname, String text ) {
         this.systemname = systemname;
         this.text = text;
     }

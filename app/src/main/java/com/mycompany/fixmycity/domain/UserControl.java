@@ -1,15 +1,16 @@
 package com.mycompany.fixmycity.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
 public class UserControl {
 
-    private List<User> allUsers;
-    private List<Citizen> citizens;
-    private List<Employee> employees;
-    public List<User> getAllUsers() {return allUsers; }
+    List<User> allUsers = new ArrayList<>();
+    List<Citizen> citizens = new ArrayList<>();
+    List<Employee> employees = new ArrayList<>();
+    public List<User> getAllUsers() { return allUsers; }
     public List<Citizen> getCitizens() {
         return citizens;
     }
@@ -46,4 +47,6 @@ public class UserControl {
         return null;
     }
 
+    public UserControl() {
+    }
 }
