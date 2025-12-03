@@ -100,7 +100,7 @@ public class RequestControlTest {
                     RequestStatus.Rejected, "Το έκανα reject γιατί βαριόμουν να ασχοληθώ" );
 
         assertTrue(result);
-        
+
     }
 
     @Test
