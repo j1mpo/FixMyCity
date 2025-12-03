@@ -58,7 +58,7 @@ public class Request {
     public void setUpvotes(int upvotes) { this.upvotes = upvotes; }
     public void setReportsCounter(int reportsCounter) { this.reportsCounter = reportsCounter; }
     public void addComment(Comment c) { comments.add(c); }
-    public boolean checkReopenCondition() { return upvotes>=10; }
+    public boolean checkReopenCondition() { return reportsCounter>=10; }
 
     //constructor
     public Request(int requestId, String title, String description,
