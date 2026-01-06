@@ -12,6 +12,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FixMyCity">
         <activity
+            android:name=".view.RequestCategories.requestCategoriesActivity"
+            android:exported="true" />
+        <activity
+            android:name=".view.citizenUI.citizenUI_activity"
+            android:exported="true" />
+        <activity
+            android:name=".view.employeeUI.employeeUI_activity"
+            android:exported="true" />
+        <activity
+            android:name=".view.requestManagmentUI.requestManagmentActivity"
+            android:exported="true" />
+        <activity
             android:name=".view.login.LoginActivity"
             android:exported="true" />
         <activity
