@@ -10,8 +10,8 @@ public class Comment {
     private User author;
     private String text;
     private LocalDate commentedAt;
-    private String systemname; //gia ton deytero constructor
-
+    private String systemname; 
+    private boolean isSecret; // Flag for internal employee comments
 
     public int getCommentId() {
         return commentId;
@@ -27,22 +27,35 @@ public class Comment {
         return commentedAt;
     }
 
+    public boolean isSecret() {
+        return isSecret;
+    }
+
+    public void setSecret(boolean secret) {
+        isSecret = secret;
+    }
+
     public Comment(User author, String text) {
+        this(author, text, false);
+    }
+
+    public Comment(User author, String text, boolean isSecret) {
         this.author = author;
         this.text = text;
         this.commentedAt = LocalDate.now();
+        this.isSecret = isSecret;
     }
-
-    //constructor gia tin dimiourgia sxoliwn apo to idio to systima, px stin kataggelia
 
     public Comment(String systemname, String text ) {
         this.systemname = systemname;
         this.text = text;
+        this.isSecret = false;
     }
 
     @Override
     public String toString(){
-        return author.getFirstName() + " " + author.getLastName()
+        String prefix = isSecret ? "[SECRET] " : "";
+        return prefix + (author != null ? author.getFullName() : systemname)
                 + " (" + commentedAt + "): " + text;
     }
 }
