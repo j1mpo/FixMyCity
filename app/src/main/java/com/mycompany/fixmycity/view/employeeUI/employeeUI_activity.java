@@ -1,26 +1,33 @@
 package com.mycompany.fixmycity.view.employeeUI;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.mycompany.fixmycity.R;
+import com.mycompany.fixmycity.view.requestManagmentUI.requestManagmentActivity;
 
 public class employeeUI_activity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_employee_ui);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        Button btnPending = findViewById(R.id.btnPending);
+        Button btnRejected = findViewById(R.id.btnRejected);
+        Button btnCompleted = findViewById(R.id.btnCompleted);
+
+        btnPending.setOnClickListener(v -> openManagement("PENDING"));
+        btnRejected.setOnClickListener(v -> openManagement("REJECTED"));
+        btnCompleted.setOnClickListener(v -> openManagement("COMPLETED"));
+    }
+
+    private void openManagement(String filter) {
+        Intent intent = new Intent(this, requestManagmentActivity.class);
+        intent.putExtra("FILTER", filter);
+        startActivity(intent);
     }
 }

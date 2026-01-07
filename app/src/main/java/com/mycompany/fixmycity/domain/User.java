@@ -1,5 +1,6 @@
 package com.mycompany.fixmycity.domain;
-abstract class User {
+
+public abstract class User {
 
     private final int userId;
     private String username ;

@@ -11,27 +11,40 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.FixMyCity">
+
         <activity
-            android:name=".view.RequestCategories.requestCategoriesActivity"
-            android:exported="true" />
-        <activity
-            android:name=".view.citizenUI.citizenUI_activity"
-            android:exported="true" />
-        <activity
-            android:name=".view.employeeUI.employeeUI_activity"
-            android:exported="true" />
+            android:name=".view.requestDetails.requestDetailsActivity"
+            android:exported="false" />
+
         <activity
             android:name=".view.requestManagmentUI.requestManagmentActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".view.RequestCategories.requestCategoriesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".view.citizenUI.citizenUI_activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".view.citizenUI.AddRequestActivity"
             android:exported="true" />
+
+        <activity
+            android:name=".view.employeeUI.employeeUI_activity"
+            android:exported="false" />
+
         <activity
             android:name=".view.login.LoginActivity"
-            android:exported="true" />
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

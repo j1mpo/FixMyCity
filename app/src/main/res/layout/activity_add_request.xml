@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".view.citizenUI.AddRequestActivity">
+
+    <TextView
+        android:id="@+id/addRequestTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New Request"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <TextView
+        android:id="@+id/selectedCategoryLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Category: "
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/addRequestTitle"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/selectedCategoryValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="[Category Name]"
+        android:textStyle="italic"
+        app:layout_constraintTop_toTopOf="@id/selectedCategoryLabel"
+        app:layout_constraintStart_toEndOf="@id/selectedCategoryLabel" />
+
+    <EditText
+        android:id="@+id/editRequestTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Request Title (e.g. Broken streetlight)"
+        android:inputType="text"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/selectedCategoryLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/editRequestDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Provide more details..."
+        android:inputType="textMultiLine"
+        android:minLines="3"
+        android:gravity="top"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/editRequestTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnSubmitRequest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit Request"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/editRequestDescription"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
