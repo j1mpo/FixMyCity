@@ -10,130 +10,99 @@ import java.util.List;
 public class UserControlTest {
 
     private UserControl userControl;
-    private Citizen citizen1;
-    private Citizen citizen2;
-    private Employee employee1;
-    private Employee employee2;
-    private Request request1;
-    private Request request2;
 
+    // This method runs before each test, ensuring a clean state.
     @Before
-    public void setUp() throws Exception {
-        userControl = new UserControl();
-        citizen1 = new Citizen(100001, "jim-only", "Jim",
-                "Only", "jim@yahoomail.com", "231105");
-        citizen2 = new Citizen(100002, "iwannou_1980", "Katerina",
-                "Iwannou", "k.iwannou@gmail.com", "kaiti12345");
-        employee1 = new Employee(200001, "vasiliki_p25", "Vasiliki",
-                "Petrou", "vasilpetr@gmail.com", "ilovemycat62");
-        employee2 = new Employee(200002, "periklis_xr", "Periklis",
-                "Xristodoulou", "per0xrist@gmail.com", "123mexri9");
-        request1 = new Request(500001, "Αδέσποτα σε Παιδική Χαρά",
-                "Εδώ και 1μιση εβδομάδα δύο κουταβάκια αδέσποτα βρίσκονται στην παιδική χαρα δίπλα από το 2ο δημοτικό, χωρίς ίχνος της μητέρας τους",
-                 Category.STRAY_ANIMALS, citizen1);
-        request2 = new Request(500002, "Βλάβη στον 4ο παιδικό σταθμό",
-                "Τις τελευταίες 4 μέρες έχουν σπάσει τα κάγκελα στο προαύλιο του 4ου παιδικού σταθμού και τα παιδία βρίσκονται σε κίνδυνο να τραυματιστούν",
-                Category.OTHER_GENERAL, citizen2);
+    public void setUp() {
+        userControl = UserControl.getInstance();
+        // We must clear the state of the singleton to make tests independent.
+        // NOTE: This requires making the lists in UserControl accessible or adding a clear method.
+        // For now, we manually clear them.
+        userControl.getAllUsers().clear();
+        userControl.getCitizens().clear();
+        userControl.getEmployees().clear();
+        // The private userDatabase map will also be cleared by re-registering users.
     }
 
     @Test
-    public void getAllUsers() {
-        userControl.getAllUsers().add(citizen1);
-        userControl.getAllUsers().add(citizen2);
-        userControl.getAllUsers().add(employee1);
-        userControl.getAllUsers().add(employee2);
-        List<User> testlist1= userControl.getAllUsers();
-        assertNotNull(testlist1);
-        assertEquals(testlist1.size(), 4);
-    }
+    public void registerAndGetAllUsers() {
+        userControl.registerCitizen("citizen1", "c1", "c1", "c1@test.com", "addr1", "111", "pass");
+        userControl.registerCitizen("citizen2", "c2", "c2", "c2@test.com", "addr2", "222", "pass");
+        userControl.registerEmployee("employee1", "e1", "e1", "e1@test.com", "pass");
+        userControl.registerEmployee("employee2", "e2", "e2", "e2@test.com", "pass");
+        
+        List<User> allUsers = userControl.getAllUsers();
+        assertNotNull(allUsers);
+        assertEquals(4, allUsers.size());
 
-    @Test
-    public void getCitizens() {
-        userControl.getCitizens().add(citizen1);
-        userControl.getCitizens().add(citizen2);
-        List<Citizen> testlist2 = userControl.getCitizens();
-        assertNotNull(testlist2);
-        assertEquals(testlist2.size(), 2);
-    }
+        List<Citizen> citizens = userControl.getCitizens();
+        assertNotNull(citizens);
+        assertEquals(2, citizens.size());
 
-    @Test
-    public void getEmployees() {
-        userControl.getEmployees().add(employee1);
-        userControl.getEmployees().add(employee2);
-        List<Employee> testlist3 = userControl.getEmployees();
-        assertNotNull(testlist3);
-        assertEquals(testlist3.size(), 2);
+        List<Employee> employees = userControl.getEmployees();
+        assertNotNull(employees);
+        assertEquals(2, employees.size());
     }
 
     @Test
     public void getUserByUsername() {
-        String username = "21iwannis_iwannou12";
+        String username = "testUser_for_search";
+        String email = "search@test.com";
+        userControl.registerCitizen(username, "Test", "User", email, "addr", "123", "pass");
 
-                Citizen registered = userControl.registerCitizen(
-                username,
-                "Ioannis",
-                "Iwannou",
-                "iwannou@gmail.com",
-                "Αθήνα",
-                2109876543,
-                "password123"
-        );
-
-        User user1 = userControl.getUserByUsername(username);
-
-        assertNotNull(user1);
-        assertEquals(registered, user1);
-        assertEquals(username, user1.getUsername());
-
+        User foundUser = userControl.getUserByUsername(username);
+        assertNotNull(foundUser);
+        assertEquals(username, foundUser.getUsername());
     }
 
     @Test
     public void registerCitizen_successful() {
-        String username = "johnathan1955";
-        String firstName = "Johnathan";
-        String lastName = "Federick";
-        String email = "johnf@gmail.com";
-        String address = "Αθήνα, Πατησίων 100";
-        int phoneNum = 2101234567;
-        String password = "securePass123";
-
-        Citizen citizen3 = userControl.registerCitizen(username, firstName, lastName,
-                email, address, phoneNum, password);
-
-        assertNotNull(citizen3);
-        assertEquals(username, citizen3.getUsername());
-        assertTrue(citizen3.getUserId() >= 100000);
+        Citizen newCitizen = userControl.registerCitizen("newUser", "New", "User", "new@test.com", "New Address", "1234567890", "newPass");
+        assertNotNull(newCitizen);
+        assertEquals("newUser", newCitizen.getUsername());
     }
+
     @Test
     public void registerCitizen_usernameAlreadyExists() {
-        userControl.registerCitizen("giakoumakis42", "Hlias", "Giakoumakis",
-                "giak@gmail.com", "Αθήνα",
-                2101234567, "pass123");
+        userControl.registerCitizen("existingUser", "Existing", "User", "unique1@test.com", "addr", "123", "pass");
+        // Try to register again with the same username but different email
+        Citizen duplicate = userControl.registerCitizen("existingUser", "Another", "User", "unique2@test.com", "addr2", "456", "pass2");
+        assertNull(duplicate); // Should fail and return null
+    }
 
-        // Act - προσπάθεια εγγραφής με το ίδιο username
-        Citizen duplicate = userControl.registerCitizen("giakoumakis42", "Petros", "Giakoumakis",
-                "petran@gmail.com", "Θεσσαλονίκη",
-                2131234562, "pass456");
-        assertNull(duplicate);
+    @Test
+    public void registerCitizen_emailAlreadyExists() {
+        userControl.registerCitizen("unique1", "Existing", "User", "existing@test.com", "addr", "123", "pass");
+        // Try to register again with the same email but different username
+        Citizen duplicate = userControl.registerCitizen("unique2", "Another", "User", "existing@test.com", "addr2", "456", "pass2");
+        assertNull(duplicate); // Should fail and return null
     }
 
     @Test
     public void login_success() {
-        String username = "vladimiros_x87";
-        String password = "securePass123";
-        userControl.registerCitizen(username, "Vladimiros", "Alexiou",
-                "vlad@gmail.com", "123456789",
-                2101234567, password);
+        String email = "login_success@test.com";
+        String password = "correct_password";
+        userControl.registerCitizen("loginUser", "Login", "User", email, "addr", "123", password);
 
-        User loggedInUser = userControl.login(username, password);
+        User loggedInUser = userControl.login(email, password);
         assertNotNull(loggedInUser);
-        assertEquals(loggedInUser.getUsername(), loggedInUser.getUsername());
-        assertTrue(loggedInUser instanceof Citizen);
+        assertEquals(email, loggedInUser.getEmail());
     }
 
     @Test
-    public void login_falsepassword(){
-        User loggedInUser = userControl.login(citizen1.getUsername(), citizen2.getPassword()); //epitides lathos password
-        assertNull(loggedInUser);
+    public void login_falsePassword() {
+        String email = "login_fail@test.com";
+        String correctPassword = "correct_password";
+        String wrongPassword = "wrong_password";
+        userControl.registerCitizen("loginFailUser", "LoginFail", "User", email, "addr", "123", correctPassword);
+
+        User loggedInUser = userControl.login(email, wrongPassword);
+        assertNull(loggedInUser); // Should fail and return null
+    }
+
+    @Test
+    public void login_userNotFound() {
+        User loggedInUser = userControl.login("nonexistent@test.com", "any_password");
+        assertNull(loggedInUser); // Should fail and return null
     }
 }

@@ -10,7 +10,6 @@ public class Comment {
     private User author;
     private String text;
     private LocalDate commentedAt;
-    private String systemname; 
     private boolean isSecret; // Flag for internal employee comments
 
     public int getCommentId() {
@@ -35,10 +34,7 @@ public class Comment {
         isSecret = secret;
     }
 
-    public Comment(User author, String text) {
-        this(author, text, false);
-    }
-
+    // Constructor for regular user comments
     public Comment(User author, String text, boolean isSecret) {
         this.author = author;
         this.text = text;
@@ -46,16 +42,26 @@ public class Comment {
         this.isSecret = isSecret;
     }
 
-    public Comment(String systemname, String text ) {
-        this.systemname = systemname;
+    // Overloaded constructor for non-secret user comments
+    public Comment(User author, String text) {
+        this(author, text, false);
+    }
+
+    // NEW: Constructor for system-generated comments
+    public Comment(String text) {
+        this.author = null; // System comments have no specific user author
         this.text = text;
+        this.commentedAt = LocalDate.now();
         this.isSecret = false;
     }
 
     @Override
     public String toString(){
+        String authorName = "System";
+        if (author != null) {
+            authorName = author.getFullName();
+        }
         String prefix = isSecret ? "[SECRET] " : "";
-        return prefix + (author != null ? author.getFullName() : systemname)
-                + " (" + commentedAt + "): " + text;
+        return prefix + authorName + " (" + commentedAt + "): " + text;
     }
 }

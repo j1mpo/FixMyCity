@@ -6,19 +6,21 @@ import java.util.List;
 public class Citizen extends User{
 
     private String address;
-    private int phoneNum;
+    private String phoneNum;
     private String role = "Δημότης";
     List<Integer> upVotedRequestIds = new ArrayList<>();
 
     public String getAddress() {
         return address;
     }
-    public int getPhoneNum() {
+    public String getPhoneNum() {
         return phoneNum;
     }
 
-    public Citizen(int userId, String username, String firstName, String lastName, String email, String password) {
+    public Citizen(int userId, String username, String firstName, String lastName, String email, String password, String address, String phoneNum) {
         super(userId, username, firstName, lastName, email, password);
+        this.address = address;
+        this.phoneNum = phoneNum;
         this.upVotedRequestIds = new ArrayList<>();
     }
 

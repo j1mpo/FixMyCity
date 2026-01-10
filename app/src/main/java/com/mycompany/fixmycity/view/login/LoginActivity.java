@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,7 @@ import com.mycompany.fixmycity.domain.Employee;
 import com.mycompany.fixmycity.domain.UserControl;
 import com.mycompany.fixmycity.view.citizenUI.citizenUI_activity;
 import com.mycompany.fixmycity.view.employeeUI.employeeUI_activity;
+import com.mycompany.fixmycity.view.register.RegisterActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -24,21 +26,17 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         UserControl userControl = UserControl.getInstance();
-        // Seed initial data if database is empty
-        if (userControl.getAllUsers().isEmpty()) {
-            userControl.registerCitizen("citizen", "John", "Doe", "john@example.com", "Address 1", 1234567890, "pass");
-            userControl.registerEmployee("employee", "Jane", "Smith", "jane@example.com", "pass");
-        }
 
-        EditText usernameField = findViewById(R.id.LoginEmailAddress);
+        EditText emailField = findViewById(R.id.LoginEmailAddress);
         EditText passwordField = findViewById(R.id.LoginTextPassword);
         Button loginBtn = findViewById(R.id.buttonLogin);
+        TextView registerText = findViewById(R.id.textRegister);
 
         loginBtn.setOnClickListener(v -> {
-            String username = usernameField.getText().toString().trim();
+            String email = emailField.getText().toString().trim();
             String password = passwordField.getText().toString().trim();
 
-            User user = userControl.login(username, password);
+            User user = userControl.login(email, password);
 
             if (user != null) {
                 if (user instanceof Citizen) {
@@ -48,8 +46,12 @@ public class LoginActivity extends AppCompatActivity {
                 }
                 finish();
             } else {
-                Toast.makeText(this, "Invalid Username or Password", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Invalid Email or Password", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        registerText.setOnClickListener(v -> {
+            startActivity(new Intent(this, RegisterActivity.class));
         });
     }
 }

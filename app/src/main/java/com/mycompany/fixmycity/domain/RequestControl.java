@@ -69,15 +69,19 @@ public class RequestControl {
 
     public boolean fileReport(Citizen citizen, int requestId) {
         Request request = getRequestById(requestId);
+        // A citizen can only report a request that is marked as Completed.
         if (request != null && request.getStatus() == RequestStatus.Completed) {
-            request.setReportsCounter(request.getReportsCounter() + 1 );
+            request.addReport(); // Use the new, clean method
+
+            // Check if the condition to reopen the request is met.
             if (request.checkReopenCondition()) {
                 request.setStatus(SubmittedAndPending);
-                request.setReportsCounter(0);
-                request.getComments().add(new Comment("Σύστημα", "Το αίτημα επαναφέρθηκε σε Εκκρεμότητα λόγω 10 καταγγελιών."));
-                return true;
+                request.setReportsCounter(0); // Reset counter after reopening
+                // Use the new, system-only constructor for comments
+                request.getComments().add(new Comment("System: This request has been automatically reopened due to multiple reports."));
+                return true; // Return true to indicate the request was reopened
             }
-            return true;
+            return false; // Return false to indicate it was just a normal report
         }
         return false;
     }

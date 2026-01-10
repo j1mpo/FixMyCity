@@ -41,16 +41,25 @@ public class UserControl {
     private int nextCitizenId = 100000;
     private int nextEmployeeId = 200000;
     
-    public User getUserByUsername(String username) { return userDatabase.get(username); }
+    public User getUserByEmail(String email) { return userDatabase.get(email); }
+
+    public User getUserByUsername(String username) {
+        for (User user : allUsers) {
+            if (user.getUsername().equals(username)) {
+                return user;
+            }
+        }
+        return null;
+    }
 
     public Citizen registerCitizen(String username, String firstName, String lastName,
-                                   String email, String address, int phoneNum, String password) {
-        if (userDatabase.containsKey(username)) {
+                                   String email, String address, String phoneNum, String password) {
+        if (userDatabase.containsKey(email) || getUserByUsername(username) != null) {
             return null;
         }
 
-        Citizen newCitizen = new Citizen(nextCitizenId++, username, firstName, lastName, email, password);
-        userDatabase.put(username, newCitizen);
+        Citizen newCitizen = new Citizen(nextCitizenId++, username, firstName, lastName, email, password, address, phoneNum);
+        userDatabase.put(email, newCitizen);
         citizens.add(newCitizen);
         allUsers.add(newCitizen);
         return newCitizen;
@@ -58,19 +67,19 @@ public class UserControl {
 
     public Employee registerEmployee(String username, String firstName, String lastName,
                                    String email, String password) {
-        if (userDatabase.containsKey(username)) {
+        if (userDatabase.containsKey(email) || getUserByUsername(username) != null) {
             return null;
         }
 
         Employee newEmployee = new Employee(nextEmployeeId++, username, firstName, lastName, email, password);
-        userDatabase.put(username, newEmployee);
+        userDatabase.put(email, newEmployee);
         employees.add(newEmployee);
         allUsers.add(newEmployee);
         return newEmployee;
     }
 
-    public User login(String username, String password) {
-        User u = getUserByUsername(username);
+    public User login(String email, String password) {
+        User u = userDatabase.get(email);
         if (u != null){
             if (u.getPassword().equals(password)){
                 currentUser = u;
