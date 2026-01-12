@@ -46,19 +46,29 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
     }
 
     static class RequestViewHolder extends RecyclerView.ViewHolder {
-        TextView title, status, category;
+        TextView title, status, category, createdAt, completedAt;
 
         public RequestViewHolder(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.itemTitle);
             status = itemView.findViewById(R.id.itemStatus);
             category = itemView.findViewById(R.id.itemCategory);
+            createdAt = itemView.findViewById(R.id.itemCreatedAt);
+            completedAt = itemView.findViewById(R.id.itemCompletedAt);
         }
 
         public void bind(Request request, OnRequestClickListener listener) {
             title.setText(request.getTitle());
             status.setText(request.getStatus().toString());
             category.setText(request.getCategory().toString());
+            
+            createdAt.setText("Created: " + request.getCreatedAt().toString());
+            
+            String completedStr = (request.getCompletedAt() != null) 
+                    ? request.getCompletedAt().toString() 
+                    : "-";
+            completedAt.setText("Completed: " + completedStr);
+            
             itemView.setOnClickListener(v -> listener.onRequestClick(request));
         }
     }

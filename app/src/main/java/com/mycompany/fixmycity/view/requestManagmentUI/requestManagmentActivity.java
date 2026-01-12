@@ -3,6 +3,9 @@ package com.mycompany.fixmycity.view.requestManagmentUI;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +20,7 @@ import com.mycompany.fixmycity.domain.RequestStatus;
 import com.mycompany.fixmycity.view.requestDetails.requestDetailsActivity;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class requestManagmentActivity extends AppCompatActivity {
@@ -24,6 +28,11 @@ public class requestManagmentActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private RequestAdapter adapter;
     private TextView emptyMessage;
+    private Spinner categoryFilterSpinner;
+    
+    private String statusFilter;
+    private String initialCategoryFilter;
+    private List<Request> baseFilteredRequests = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,71 +41,107 @@ public class requestManagmentActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.requestsRecyclerView);
         emptyMessage = findViewById(R.id.emptyMessage);
+        categoryFilterSpinner = findViewById(R.id.categoryFilterSpinner);
+        
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        String filter = getIntent().getStringExtra("FILTER"); // Employee Status filter
-        String categoryFilter = getIntent().getStringExtra("CATEGORY_FILTER"); // Citizen Category filter
-        
-        List<Request> allRequests = RequestControl.getInstance().getRequestDatabase();
-        List<Request> filteredRequests = new ArrayList<>();
+        statusFilter = getIntent().getStringExtra("FILTER"); 
+        initialCategoryFilter = getIntent().getStringExtra("CATEGORY_FILTER");
 
-        if (filter != null) {
-            // Employee Filter logic
+        setupCategorySpinner();
+        applyBaseFilters();
+        
+        // Initial setup for adapter with current filtered list
+        updateDisplayList();
+    }
+
+    private void setupCategorySpinner() {
+        List<String> categories = new ArrayList<>();
+        categories.add("All Categories");
+        for (Category cat : Category.values()) {
+            categories.add(capitalize(cat.name()));
+        }
+
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, categories);
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        categoryFilterSpinner.setAdapter(spinnerAdapter);
+
+        // Pre-select if we came from a category view
+        if (initialCategoryFilter != null) {
+            int position = spinnerAdapter.getPosition(initialCategoryFilter);
+            if (position >= 0) categoryFilterSpinner.setSelection(position);
+        }
+
+        categoryFilterSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                updateDisplayList();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+    }
+
+    private void applyBaseFilters() {
+        List<Request> allRequests = RequestControl.getInstance().getRequestDatabase();
+        baseFilteredRequests.clear();
+
+        if (statusFilter != null) {
             for (Request r : allRequests) {
-                if (filter.equals("PENDING") && (r.getStatus() == RequestStatus.SubmittedAndPending || r.getStatus() == RequestStatus.InProgress || r.getStatus() == RequestStatus.JustStarted)) {
-                    filteredRequests.add(r);
-                } else if (filter.equals("REJECTED") && r.getStatus() == RequestStatus.Rejected) {
-                    filteredRequests.add(r);
-                } else if (filter.equals("COMPLETED") && r.getStatus() == RequestStatus.Completed) {
-                    filteredRequests.add(r);
+                if (statusFilter.equals("PENDING") && (r.getStatus() == RequestStatus.SubmittedAndPending || r.getStatus() == RequestStatus.InProgress || r.getStatus() == RequestStatus.JustStarted)) {
+                    baseFilteredRequests.add(r);
+                } else if (statusFilter.equals("REJECTED") && r.getStatus() == RequestStatus.Rejected) {
+                    baseFilteredRequests.add(r);
+                } else if (statusFilter.equals("COMPLETED") && r.getStatus() == RequestStatus.Completed) {
+                    baseFilteredRequests.add(r);
                 }
-            }
-            if (filteredRequests.isEmpty()) {
-                emptyMessage.setText("EMPTY STATUS: No " + filter.toLowerCase() + " requests.");
-                emptyMessage.setVisibility(View.VISIBLE);
-            }
-        } else if (categoryFilter != null) {
-            // Citizen Category Filter logic
-            Category targetCategory = mapToEnum(categoryFilter);
-            for (Request r : allRequests) {
-                if (r.getCategory() == targetCategory) {
-                    filteredRequests.add(r);
-                }
-            }
-            if (filteredRequests.isEmpty()) {
-                emptyMessage.setText("EMPTY CATEGORY: No requests in " + categoryFilter + ".");
-                emptyMessage.setVisibility(View.VISIBLE);
             }
         } else {
-            filteredRequests = allRequests;
-            if (filteredRequests.isEmpty()) {
-                emptyMessage.setVisibility(View.VISIBLE);
+            baseFilteredRequests.addAll(allRequests);
+        }
+    }
+
+    private void updateDisplayList() {
+        String selectedCategoryStr = categoryFilterSpinner.getSelectedItem().toString();
+        List<Request> finalFilteredList = new ArrayList<>();
+
+        for (Request r : baseFilteredRequests) {
+            if (selectedCategoryStr.equals("All Categories") || capitalize(r.getCategory().name()).equals(selectedCategoryStr)) {
+                finalFilteredList.add(r);
             }
         }
-        
-        adapter = new RequestAdapter(filteredRequests, request -> {
+
+        if (finalFilteredList.isEmpty()) {
+            emptyMessage.setVisibility(View.VISIBLE);
+            if (!selectedCategoryStr.equals("All Categories")) {
+                emptyMessage.setText("No requests found for category: " + selectedCategoryStr);
+            } else {
+                emptyMessage.setText("No requests found.");
+            }
+        } else {
+            emptyMessage.setVisibility(View.GONE);
+        }
+
+        adapter = new RequestAdapter(finalFilteredList, request -> {
             Intent intent = new Intent(this, requestDetailsActivity.class);
             intent.putExtra("REQUEST_ID", request.getRequestId());
             startActivity(intent);
         });
-        
         recyclerView.setAdapter(adapter);
     }
 
-    private Category mapToEnum(String name) {
-        if (name.contains("Cleaning")) return Category.CLEANING;
-        if (name.contains("Electrical")) return Category.ELECTRICAL;
-        if (name.contains("Water")) return Category.WATER_SUPPLY;
-        if (name.contains("Roads")) return Category.ROADS_PAVEMENTS;
-        if (name.contains("Animals")) return Category.STRAY_ANIMALS;
-        return Category.OTHER_GENERAL;
+    private String capitalize(String name) {
+        if (name == null || name.isEmpty()) return "";
+        return name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase().replace("_", " ");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (adapter != null) {
-            adapter.notifyDataSetChanged();
-        }
+        // Refresh base filters in case status changed in details view
+        applyBaseFilters();
+        updateDisplayList();
     }
 }

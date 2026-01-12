@@ -8,7 +8,8 @@ public class Citizen extends User{
     private String address;
     private String phoneNum;
     private String role = "Δημότης";
-    List<Integer> upVotedRequestIds = new ArrayList<>();
+    private List<Integer> upVotedRequestIds = new ArrayList<>();
+    private List<Integer> reportedRequestIds = new ArrayList<>();
 
     public String getAddress() {
         return address;
@@ -22,7 +23,9 @@ public class Citizen extends User{
         this.address = address;
         this.phoneNum = phoneNum;
         this.upVotedRequestIds = new ArrayList<>();
+        this.reportedRequestIds = new ArrayList<>();
     }
 
     public List<Integer> getUpvotedRequestIds() { return upVotedRequestIds; }
+    public List<Integer> getReportedRequestIds() { return reportedRequestIds; }
 }

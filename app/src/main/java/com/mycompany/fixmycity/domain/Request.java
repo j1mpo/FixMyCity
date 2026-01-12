@@ -52,7 +52,12 @@ public class Request {
     public List<Comment> getComments() { return comments; }
 
     //setters
-    public void setStatus(RequestStatus status) { this.status = status; }
+    public void setStatus(RequestStatus status) {
+        this.status = status;
+        if (status == RequestStatus.Completed) {
+            this.completedAt = LocalDate.now();
+        }
+    }
     public void setCompletedAt(LocalDate completedAt) { this.completedAt = completedAt; }
     public void addUpvote(){ upvotes += 1 ; }
     public void addReport() { reportsCounter += 1; }
@@ -70,6 +75,7 @@ public class Request {
         this.category = category;
         this.reporter = reporter;
         this.createdAt = LocalDate.now();
+       // this.completedAt = nu;
         this.status = RequestStatus.SubmittedAndPending;
         this.upvotes = 0;
         this.reportsCounter = 0;

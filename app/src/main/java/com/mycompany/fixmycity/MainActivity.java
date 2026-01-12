@@ -19,7 +19,8 @@ public class MainActivity extends AppCompatActivity {
         if (userControl.getAllUsers().isEmpty()) {
             userControl.registerEmployee("employee1", "Jane", "Smith", "jane@example.com", "pass");
             userControl.registerEmployee("employee2", "John", "Oliver", "john@example.com", "pass");
-            userControl.registerEmployee("employee3", "Peter", "Jones", "peter@example.com", "pass");
+            userControl.registerEmployee("employee3", "Peter", "Jones", "employee@example.com", "pass");
+            userControl.registerCitizen("testcitizen", "jack", "daniels", "citizen@example.com", "address", "1234567890", "pass");
         }
 
         // Redirect to Login Activity as the entry point

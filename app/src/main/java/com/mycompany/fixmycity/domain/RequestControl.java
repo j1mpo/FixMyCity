@@ -68,20 +68,26 @@ public class RequestControl {
     }
 
     public boolean fileReport(Citizen citizen, int requestId) {
+        if (citizen == null) return false;
+        
         Request request = getRequestById(requestId);
-        // A citizen can only report a request that is marked as Completed.
-        if (request != null && request.getStatus() == RequestStatus.Completed) {
-            request.addReport(); // Use the new, clean method
+        if (request != null && (request.getStatus() == RequestStatus.Completed || request.getStatus() == RequestStatus.Rejected)) {
+            
+            // Check if citizen already reported this
+            if (citizen.getReportedRequestIds().contains(requestId)) {
+                return false;
+            }
 
-            // Check if the condition to reopen the request is met.
+            request.addReport();
+            citizen.getReportedRequestIds().add(requestId);
+
             if (request.checkReopenCondition()) {
                 request.setStatus(SubmittedAndPending);
-                request.setReportsCounter(0); // Reset counter after reopening
-                // Use the new, system-only constructor for comments
-                request.getComments().add(new Comment("System: This request has been automatically reopened due to multiple reports."));
-                return true; // Return true to indicate the request was reopened
+                request.setReportsCounter(0);
+                request.getComments().add(new Comment("Request reopened as PENDING due to 10 reports/dislikes."));
+                return true; // Indicates status changed
             }
-            return false; // Return false to indicate it was just a normal report
+            return false; // Reported but not threshold reached
         }
         return false;
     }
